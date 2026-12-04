@@ -1,0 +1,46 @@
+# Qat-Aegis (v4.2 — decomposed)
+
+**Novel project — pre-Gate-0. Created 2026-12-04.** Canonical path:
+`research/qat-aegis/` (compat link at `projects_dev/qat-aegis`).
+
+Qat-Aegis is the custodian-gated, out-of-band security substrate for the Qat Lab
+estate: human-held physical root of trust, tamper-evident forensic archive,
+attested telemetry, and randomized deception. It is **not** a guardrail product
+and it does **not** own a policy gate.
+
+## Ownership boundary
+
+| Component | Owner |
+| --- | --- |
+| Physical custody, OCI PAYG gatekeeper, Tailscale ACLs | Qat-Aegis |
+| `Soter-PQC` WORM / PQC forensic archive | Qat-Aegis |
+| Vector / OpenTelemetry / Tetragon, edge PII redaction | Qat-Aegis |
+| Canarytokens chains, fake keys, Poisson rotation | Qat-Aegis |
+| OpenBao / OIDC / SPIFFE for the Qat-Aegis estate | Qat-Aegis |
+| **Zervan-Gate (OPA / GBNF / JSON Schema / negative tests)** | **Bermuth Vector** — `platforms/bermuth-vector/gate/` |
+| Tier-1 execution on gate token, Tier-2 FIDO2 sign-off | Qat-Aegis |
+
+## Interface to Bermuth's gate
+
+Qat-Aegis sends a signed action request (action, non-wildcard target, dual-source
+asset criticality, TTL) and receives a signed execution token or a denial. It
+never executes raw model output, never writes policy, and fails closed on an
+unsigned or unverifiable token. Tier-2 destructive actions still require
+FIDO2-authenticated human approval regardless of token.
+
+## Status and constraints
+
+- No cloud account, hardware, worktrees or agents have been created.
+- Does **not** claim the Q1 2027 slot — GGA remains its owner per
+  `Q1_2027_TARGET_DECISION.md`.
+- Not a revenue engine; strategic value is hardening the Qat Lab estate and
+  feeding Bermuth's Phase 1 attestation story.
+- `$0.00/mo` is conditional, not absolute: hardware FIDO2 keys are upfront
+  spend and the x86 fallback node costs $6–8/mo if invoked.
+
+## Documents
+
+- `SPEC.md` — decomposed v4.2 specification.
+- `docs/DECOMPOSITION.md` — decision record and open verification items.
+- `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
+  worktree homes for the five remaining agents plus the gate client adapter.

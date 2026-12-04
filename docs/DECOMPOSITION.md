@@ -1,0 +1,56 @@
+# Decision record — Qat-Aegis / Zervan-Gate split (2026-12-04)
+
+## Decision
+
+Create Qat-Aegis as a **novel project** in `projects_dev/` and re-home its
+Zervan-Gate component to **Bermuth Vector** as `platforms/bermuth-vector/gate/`.
+
+## Rationale
+
+- Zervan-Gate is a read-only deterministic policy gate that emits an execution
+  token for a client to enforce. That is exactly Bermuth's Phase 1
+  "client-side halt + cryptographically verified guardrail state" product
+  thesis (`bermuth-vector/docs/MASTER_PLAN.md`), so it belongs in the
+  monetization engine, not in a personal security substrate.
+- Removing the gate also removes Qat-Aegis's 30-day adversarial bake from its
+  critical path, so the novel project no longer competes with the GGA Q1 slot.
+- Qat-Aegis keeps the pieces Bermuth should not own: physical custody, the
+  out-of-band forensic archive, telemetry and deception.
+
+## Boundary
+
+| In Qat-Aegis | In Bermuth `gate/` |
+| --- | --- |
+| Human custody, FIDO2, cloud account, ACLs | OPA 1.x Rego bundles and manifests |
+| WORM archive, PQC channel, key ratcheting | GBNF grammars, JSON Schemas |
+| Telemetry, redaction, overflow buffers | Negative-denial unit tests |
+| Canary chains and Poisson rotation | Token issuance / verification contract |
+| Gate client adapter, Tier-1 execution | Signed policy bundle signing and verification |
+
+## Interface contract (to be implemented by both repos)
+
+1. Qat-Aegis sends `{action, target, criticality_cloud, criticality_identity, ttl, request_id}`.
+2. Bermuth gate validates against signed read-only policy, returns
+   `{decision, execution_token, expires_at}` or a structured denial.
+3. Qat-Aegis accepts a token only with a valid signature, non-expired TTL,
+   `target != "*"`, `count <= 1` and agreeing dual-source criticality.
+4. Fail closed on any verification error. Tier-2 actions still need FIDO2.
+
+## Governance
+
+- GGA remains the named owner of the Jan 21 – Apr 18 2027 slot; this split is
+  not a slot reassignment.
+- No hardware purchase, cloud account, agent swarm or `tofu apply` is
+  authorized by this decision — it only establishes ownership and structure.
+- Actual spend still needs the existing Gate-0 checks.
+
+## Open verification items (must close before Gate 0)
+
+- [ ] OCI retention rules with 14-day lock delay vs the required WORM
+      test-delete rejection; R2 bucket locks are not full S3 Object Lock.
+- [ ] `X25519MLKEM768` is a TLS 1.3 hybrid KEM (RFC 10024 / OpenSSL 3.5), not
+      an `age` file-encryption primitive — specify the actual channel.
+- [ ] Confirm OPA v1.23.0 availability and eBPF support on Ampere Ubuntu.
+- [ ] Price 3 hardware FIDO2 keys and the x86 fallback; correct the `$0.00/mo`
+      claim to "~$0/mo conditional, non-zero upfront/fallback exposure".
+- [ ] Re-check 10–15 human-hour budget against CASMI (Dec 14) and GGA ramp.

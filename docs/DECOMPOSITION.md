@@ -48,8 +48,9 @@ Zervan-Gate component to **Bermuth Vector** as `platforms/bermuth-vector/gate/`.
 
 - [ ] OCI retention rules with 14-day lock delay vs the required WORM
       test-delete rejection; R2 bucket locks are not full S3 Object Lock.
-- [ ] `X25519MLKEM768` is a TLS 1.3 hybrid KEM (RFC 10024 / OpenSSL 3.5), not
-      an `age` file-encryption primitive — specify the actual channel.
+- [x] `X25519MLKEM768` is a TLS 1.3 hybrid KEM (RFC 10024 / OpenSSL 3.5), not
+      an `age` file-encryption primitive — channel design recorded in
+      `docs/FEASIBILITY.md` (TLS channel + wrapped per-batch AES-256-GCM keys).
 - [ ] Confirm OPA v1.23.0 availability and eBPF support on Ampere Ubuntu.
 - [ ] Price 3 hardware FIDO2 keys and the x86 fallback; correct the `$0.00/mo`
       claim to "~$0/mo conditional, non-zero upfront/fallback exposure".

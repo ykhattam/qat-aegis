@@ -11,4 +11,10 @@ Required behavior:
 - Fail closed on unsigned/malformed/expired tokens; route Tier-2 actions to
   FIDO2 human approval regardless of token.
 
-Planned files (not yet implemented): `verify.py`, `client.py`, `tests/`.
+Files:
+
+- `gate_client.py` — dependency-free, fail-closed contract validator.
+- `ed25519_verifier.py` — Ed25519 signature adapter (`cryptography>=41`).
+- `tests/test_gate_client.py` — 15 tests covering every denial invariant.
+
+Run: `cd gate-client && python3 -m unittest discover -s tests`

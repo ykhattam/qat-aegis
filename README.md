@@ -31,6 +31,8 @@ FIDO2-authenticated human approval regardless of token.
 ## Status and constraints
 
 - No cloud account, hardware, worktrees or agents have been created.
+- **Tranche A (local code only) done:** fail-closed gate-client contract with
+  real Ed25519 verification and 15 passing tests. See `docs/FEASIBILITY.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per
   `Q1_2027_TARGET_DECISION.md`.
 - Not a revenue engine; strategic value is hardening the Qat Lab estate and
@@ -42,5 +44,6 @@ FIDO2-authenticated human approval regardless of token.
 
 - `SPEC.md` — decomposed v4.2 specification.
 - `docs/DECOMPOSITION.md` — decision record and open verification items.
+- `docs/FEASIBILITY.md` — Gate 0 verification results and Tranche A scope.
 - `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
   worktree homes for the five remaining agents plus the gate client adapter.

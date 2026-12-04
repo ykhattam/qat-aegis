@@ -27,9 +27,10 @@ hardware purchase, cloud account or agent swarm is authorized.
   only acceptable evidence is the spec's own test: **delete/overwrite is
   rejected after the lock takes effect**. Until that is demonstrated, the
   `Soter-PQC` invariant is UNVERIFIED, not PASS.
-- **OPA v1.23.0** availability was not confirmed in this pass. Bermuth's gate
-  should pin a verified 1.x release and record the exact version before any
-  Rego is authored.
+- **OPA v1.23.0** was subsequently verified to exist (GitHub release
+  2026-11-26) and pinned in Bermuth `gate/policy/README.md`. No OPA binary is
+  installed locally, so `opa test`, `opa build`, `opa sign` and `opa verify`
+  remain UNVERIFIED; the Python issuer checks are the executable proof.
 - **eBPF on Ampere Ubuntu** (Tetragon/Falco) is plausible but not proven here;
   requires a smoke test on the target shape.
 - **Budget.** Three FIDO2 keys are upfront spend and the x86 fallback is

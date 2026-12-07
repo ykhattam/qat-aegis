@@ -10,12 +10,15 @@ Required behavior:
   `count <= 1`, and both criticality sources agree.
 - Fail closed on unsigned/malformed/expired tokens; route Tier-2 actions to
   FIDO2 human approval regardless of token.
+- Reject replays: the signed `request_id` is single-use via `ReplayCache`.
+- Return a three-valued verdict: `allow`, `deny`, `require_approval`.
 
 Files:
 
 - `gate_client.py` — dependency-free, fail-closed contract validator.
+- `replay.py` — bounded, TTL-aware single-use request cache.
 - `ed25519_verifier.py` — Ed25519 signature adapter (`cryptography>=41`).
-- `tests/test_gate_client.py` — 18 tests covering every denial invariant,
-  including unsigned extra fields and non-finite TTLs.
+- `tests/` — 26 tests covering every denial invariant, replay protection and
+  the transform verdicts.
 
 Run: `cd gate-client && python3 -m unittest discover -s tests`

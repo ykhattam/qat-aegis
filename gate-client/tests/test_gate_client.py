@@ -17,7 +17,12 @@ sys.path.insert(0, str(ROOT))
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey  # noqa: E402
 
 from ed25519_verifier import make_verifier  # noqa: E402
-from gate_client import GateClient, canonical_payload  # noqa: E402
+from gate_client import (  # noqa: E402
+    REQUIRE_APPROVAL,
+    GateClient,
+    canonical_payload,
+)
+from replay import ReplayCache  # noqa: E402
 
 NOW = 1_800_000_000.0
 PRIVATE = Ed25519PrivateKey.generate()
@@ -107,6 +112,19 @@ class GateClientTests(unittest.TestCase):
     def test_denies_when_verifier_raises(self):
         client = GateClient(lambda _payload, _sig: (_ for _ in ()).throw(RuntimeError("down")), now=lambda: NOW)
         self.assertFalse(client.accept(signed()))
+
+    def test_replayed_request_id_is_denied(self):
+        client = GateClient(VERIFIER, now=lambda: NOW, replay_cache=ReplayCache(now=lambda: NOW))
+        self.assertTrue(client.accept(signed()))
+        self.assertFalse(client.accept(signed()))
+
+    def test_tier2_denial_returns_require_approval_verdict(self):
+        decision = self.client.accept(signed(action="host_isolation"))
+        self.assertEqual(decision.verdict, "require_approval")
+        self.assertEqual(decision, REQUIRE_APPROVAL)
+
+    def test_allow_verdict_is_allow(self):
+        self.assertEqual(self.client.accept(signed()).verdict, "allow")
 
     def test_canonical_payload_is_stable(self):
         a = signed()

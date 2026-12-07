@@ -13,6 +13,8 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping
 
+from replay import ReplayCache
+
 SignedVerifier = Callable[[bytes, str], bool]
 
 DEFAULT_TIER2_ACTIONS = frozenset(
@@ -41,6 +43,7 @@ TOKEN_FIELDS = (
 class Decision:
     allowed: bool
     reason: str
+    verdict: str = "deny"
 
     def __bool__(self) -> bool:
         return self.allowed
@@ -50,7 +53,10 @@ def _deny(reason: str) -> Decision:
     return Decision(False, reason)
 
 
-ALLOW = Decision(True, "ok")
+ALLOW = Decision(True, "ok", "allow")
+REQUIRE_APPROVAL = Decision(
+    False, "tier-2 action requires FIDO2 human approval", "require_approval"
+)
 
 
 def canonical_payload(token: Mapping[str, Any]) -> bytes:
@@ -76,11 +82,13 @@ class GateClient:
         issuer: str = "bermuth-zervan-gate",
         tier2_actions: frozenset[str] = DEFAULT_TIER2_ACTIONS,
         now: Callable[[], float] = time.time,
+        replay_cache: ReplayCache | None = None,
     ) -> None:
         self._verifier = verifier
         self._issuer = issuer
         self._tier2_actions = tier2_actions
         self._now = now
+        self._replay_cache = replay_cache
 
     def accept(
         self, token: Mapping[str, Any], *, human_approved: bool = False
@@ -137,10 +145,16 @@ class GateClient:
             return _deny("invalid ttl_expires_at")
         if not math.isfinite(expires):
             return _deny("non-finite ttl_expires_at")
-        if expires <= self._now():
+        current = self._now()
+        if expires <= current:
             return _deny("expired token")
 
         if action in self._tier2_actions and not human_approved:
-            return _deny("tier-2 action requires FIDO2 human approval")
+            return REQUIRE_APPROVAL
+
+        if self._replay_cache is not None and not self._replay_cache.consume(
+            token["request_id"], current
+        ):
+            return _deny("replayed request_id")
 
         return ALLOW

@@ -25,5 +25,8 @@ protection, and the client returned only allow/deny.
 - Callers must handle three verdicts, not two.
 - Replay state is process-local; a shared store is needed for multi-process
   deployment (tracked in `docs/INNOVATION.md`, dimension 6).
-- Bermuth will add explicit `nonce` and `idempotency_key` fields behind a flag;
-  coordinated rollout is required before that flag is enabled.
+- Bermuth has added `nonce`, `idempotency_key`, `blast_radius`, `rollback` and
+  `risk_score` behind `EMIT_EXTENSIONS=False`. The client now accepts and
+  validates them (`accept_extensions=True` by default), and an extension-mode
+  token from Bermuth was verified to produce an `allow` verdict. The issuer
+  flag remains off until deployment is ready to canary it.

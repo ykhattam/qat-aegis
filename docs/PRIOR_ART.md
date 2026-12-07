@@ -95,4 +95,16 @@ Source: arXiv:2606.04141 (2026-06-02), UCSC; Agentic Immune System prototype.
 8. Add a formal spec + conformance-test set and ADRs (AGT).
 9. Adopt conformal calibration for the canary FP target, then extend to cross-session and tool-argument leakage accounting (AIS).
 
+## Adoption status (2026-12-08)
+
+- **Done locally:** nonce/replay (using `request_id` or signed `nonce`),
+  `blast_radius`/`rollback` acceptance, `risk_score` routing, transform
+  verdicts and signed evidence bundles with verifier CLI.
+- **Prepared but not enabled:** Bermuth's `EMIT_EXTENSIONS` flag. The Qat client
+  accepts the extension fields; an extension-mode token was verified to be
+  accepted. Flip the issuer flag only as a canary after both sides deploy.
+- **Still open:** shared replay store, ADR/spec discipline expansion, MCP
+  gateway checks, conformal calibration data, and any novelty claim requiring
+  measured comparison.
+
 Items 1–5 are local code work; 6–9 need design and, for 9, measured data.

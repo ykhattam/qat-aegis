@@ -38,6 +38,23 @@ TOKEN_FIELDS = (
     "request_id",
 )
 
+# Opt-in extension contract, mirrored from Bermuth `gate/issuer/issuer.py`.
+EXTENSION_FIELDS = (
+    "blast_radius",
+    "rollback",
+    "risk_score",
+    "nonce",
+    "idempotency_key",
+)
+EXTENSION_LIMITS = {
+    "blast_radius": 256,
+    "rollback": 2048,
+    "nonce": 256,
+    "idempotency_key": 256,
+}
+MAX_RISK_SCORE = 10
+DEFAULT_HIGH_RISK_THRESHOLD = 8
+
 
 @dataclass(frozen=True)
 class Decision:
@@ -59,9 +76,15 @@ REQUIRE_APPROVAL = Decision(
 )
 
 
-def canonical_payload(token: Mapping[str, Any]) -> bytes:
-    """Deterministic bytes signed by the gate; excludes the signature field."""
-    payload = {key: token[key] for key in TOKEN_FIELDS}
+def canonical_payload(
+    token: Mapping[str, Any], fields: tuple[str, ...] = TOKEN_FIELDS
+) -> bytes:
+    """Deterministic bytes signed by the gate; excludes the signature field.
+
+    Bermuth's extension mode signs ``TOKEN_FIELDS + present EXTENSION_FIELDS``;
+    sorted keys make the tuple order irrelevant.
+    """
+    payload = {key: token[key] for key in fields}
     return json.dumps(
         payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
     ).encode("utf-8")
@@ -83,12 +106,18 @@ class GateClient:
         tier2_actions: frozenset[str] = DEFAULT_TIER2_ACTIONS,
         now: Callable[[], float] = time.time,
         replay_cache: ReplayCache | None = None,
+        accept_extensions: bool = True,
+        high_risk_threshold: int = DEFAULT_HIGH_RISK_THRESHOLD,
     ) -> None:
+        if not 0 <= high_risk_threshold <= MAX_RISK_SCORE + 1:
+            raise ValueError("high_risk_threshold must be between 0 and 11")
         self._verifier = verifier
         self._issuer = issuer
         self._tier2_actions = tier2_actions
         self._now = now
         self._replay_cache = replay_cache
+        self._accept_extensions = bool(accept_extensions)
+        self._high_risk_threshold = high_risk_threshold
 
     def accept(
         self, token: Mapping[str, Any], *, human_approved: bool = False
@@ -99,7 +128,10 @@ class GateClient:
         missing = [key for key in (*TOKEN_FIELDS, "signature") if key not in token]
         if missing:
             return _deny(f"missing field: {missing[0]}")
-        unexpected = set(token) - {*TOKEN_FIELDS, "signature"}
+        allowed = {*TOKEN_FIELDS, "signature"}
+        if self._accept_extensions:
+            allowed.update(EXTENSION_FIELDS)
+        unexpected = set(token) - allowed
         if unexpected:
             return _deny(f"unsigned extra field: {sorted(unexpected)[0]}")
 
@@ -113,8 +145,11 @@ class GateClient:
         if isinstance(count, bool) or not isinstance(count, int):
             return _deny("count must be an integer")
 
+        fields: tuple[str, ...] = TOKEN_FIELDS
+        if self._accept_extensions:
+            fields += tuple(field for field in EXTENSION_FIELDS if field in token)
         try:
-            canonical = canonical_payload(token)
+            canonical = canonical_payload(token, fields)
         except (KeyError, TypeError, ValueError):
             return _deny("token cannot be canonicalised")
 
@@ -126,6 +161,25 @@ class GateClient:
                 return _deny("invalid signature")
         except Exception:
             return _deny("verifier error")
+
+        if self._accept_extensions:
+            for field in EXTENSION_FIELDS:
+                if field not in token:
+                    continue
+                value = token[field]
+                if field == "risk_score":
+                    if (
+                        isinstance(value, bool)
+                        or not isinstance(value, int)
+                        or not 0 <= value <= MAX_RISK_SCORE
+                    ):
+                        return _deny("invalid risk_score")
+                elif (
+                    not isinstance(value, str)
+                    or not value.strip()
+                    or len(value) > EXTENSION_LIMITS[field]
+                ):
+                    return _deny(f"invalid {field}")
 
         if token["issuer"] != self._issuer:
             return _deny("unexpected issuer")
@@ -152,8 +206,19 @@ class GateClient:
         if action in self._tier2_actions and not human_approved:
             return REQUIRE_APPROVAL
 
+        score = token.get("risk_score") if self._accept_extensions else None
+        if score is not None and score >= self._high_risk_threshold:
+            return Decision(
+                False,
+                f"risk_score {score} requires human approval",
+                "require_approval",
+            )
+
+        replay_key = token["request_id"]
+        if self._accept_extensions:
+            replay_key = token.get("nonce") or token.get("idempotency_key") or replay_key
         if self._replay_cache is not None and not self._replay_cache.consume(
-            token["request_id"], current
+            replay_key, current
         ):
             return _deny("replayed request_id")
 

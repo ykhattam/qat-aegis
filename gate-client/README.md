@@ -12,13 +12,19 @@ Required behavior:
   FIDO2 human approval regardless of token.
 - Reject replays: the signed `request_id` is single-use via `ReplayCache`.
 - Return a three-valued verdict: `allow`, `deny`, `require_approval`.
+- Accept Bermuth's opt-in extension fields (`blast_radius`, `rollback`,
+  `risk_score`, `nonce`, `idempotency_key`) when `accept_extensions=True`
+  (default). They are validated and signed; high risk scores are denied with a
+  `require_approval` verdict. The replay cache prefers `nonce`, then
+  `idempotency_key`, then `request_id`.
 
 Files:
 
 - `gate_client.py` — dependency-free, fail-closed contract validator.
 - `replay.py` — bounded, TTL-aware single-use request cache.
 - `ed25519_verifier.py` — Ed25519 signature adapter (`cryptography>=41`).
-- `tests/` — 26 tests covering every denial invariant, replay protection and
-  the transform verdicts.
+- `tests/` — 32 tests covering every denial invariant, replay protection,
+  transform verdicts and the extension contract. Extension-mode tokens issued
+  by Bermuth with `emit_extensions=True` were verified to be accepted.
 
 Run: `cd gate-client && python3 -m unittest discover -s tests`

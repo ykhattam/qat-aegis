@@ -18,7 +18,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey 
 
 from ed25519_verifier import make_verifier  # noqa: E402
 from gate_client import (  # noqa: E402
+    EXTENSION_FIELDS,
     REQUIRE_APPROVAL,
+    TOKEN_FIELDS,
     GateClient,
     canonical_payload,
 )
@@ -43,6 +45,24 @@ def signed(**overrides):
     }
     token.update(overrides)
     signature = PRIVATE.sign(canonical_payload(token))
+    token["signature"] = base64.b64encode(signature).decode()
+    return token
+
+
+def signed_ext(**extensions):
+    token = {
+        "issuer": "bermuth-zervan-gate",
+        "action": "revoke_session",
+        "target": "sess-7f3a",
+        "count": 1,
+        "criticality_cloud": "high",
+        "criticality_identity": "high",
+        "ttl_expires_at": NOW + 30,
+        "request_id": "req-002",
+        **extensions,
+    }
+    fields = TOKEN_FIELDS + tuple(f for f in EXTENSION_FIELDS if f in token)
+    signature = PRIVATE.sign(canonical_payload(token, fields))
     token["signature"] = base64.b64encode(signature).decode()
     return token
 
@@ -125,6 +145,36 @@ class GateClientTests(unittest.TestCase):
 
     def test_allow_verdict_is_allow(self):
         self.assertEqual(self.client.accept(signed()).verdict, "allow")
+
+    def test_accepts_extension_token(self):
+        token = signed_ext(
+            blast_radius="one session",
+            rollback="recreate session",
+            risk_score=3,
+            nonce="n-1",
+            idempotency_key="i-1",
+        )
+        self.assertEqual(self.client.accept(token).verdict, "allow")
+
+    def test_extension_token_rejected_when_disabled(self):
+        client = GateClient(VERIFIER, now=lambda: NOW, accept_extensions=False)
+        self.assertFalse(client.accept(signed_ext(risk_score=3)))
+
+    def test_invalid_risk_score_is_denied(self):
+        for value in (11, -1, "8", True, 3.5):
+            self.assertFalse(self.client.accept(signed_ext(risk_score=value)))
+
+    def test_high_risk_returns_require_approval(self):
+        decision = self.client.accept(signed_ext(risk_score=9))
+        self.assertEqual(decision.verdict, "require_approval")
+
+    def test_oversized_blast_radius_is_denied(self):
+        self.assertFalse(self.client.accept(signed_ext(blast_radius="x" * 257)))
+
+    def test_nonce_is_used_as_replay_key(self):
+        client = GateClient(VERIFIER, now=lambda: NOW, replay_cache=ReplayCache(now=lambda: NOW))
+        self.assertTrue(client.accept(signed_ext(nonce="same-nonce", request_id="a")))
+        self.assertFalse(client.accept(signed_ext(nonce="same-nonce", request_id="b")))
 
     def test_canonical_payload_is_stable(self):
         a = signed()

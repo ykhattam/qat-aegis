@@ -36,6 +36,9 @@ FIDO2-authenticated human approval regardless of token.
 - **Tranche B (local code only) done:** identity secret scanner + OIDC lifetime
   policy (14 tests) and audit CI gate with S>=5 blocking (6 tests). Self-scan
   of this repo returns PASS.
+- **Tranche C (local code only) done:** telemetry PII redaction and per-source
+  quarantine (12 tests) plus a redteam flood simulator (3 tests, 0% drop).
+  `vector.toml.example` parses but is not Vector-runtime-tested.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per
   `Q1_2027_TARGET_DECISION.md`.
 - Not a revenue engine; strategic value is hardening the Qat Lab estate and

@@ -1,0 +1,33 @@
+# Qat-Aegis Vector edge pipeline template.
+# TOML syntax checked with tomllib; Vector runtime validation NOT performed.
+# Vector's `throttle` drops excess events; Qat-Aegis keeps them in the Python
+# per-source quarantine buffer (telemetry/overflow.py) until drain.
+
+[sources.edge]
+type = "stdin"
+
+[transforms.sanitize]
+type = "remap"
+inputs = ["edge"]
+source = '''
+if exists(.email) { .email = "[REDACTED:field]" }
+if exists(.phone) { .phone = "[REDACTED:field]" }
+if exists(.token) { .token = "[REDACTED:field]" }
+'''
+
+[transforms.per_source_limit]
+type = "throttle"
+inputs = ["sanitize"]
+key_field = "{{ source_ip }}"
+threshold = 100
+window_secs = 1.0
+
+[sinks.archive]
+type = "http"
+inputs = ["per_source_limit"]
+uri = "http://127.0.0.1:4318/v1/logs"
+
+[sinks.archive.buffer]
+type = "disk"
+when_full = "block"
+max_size = 536870912

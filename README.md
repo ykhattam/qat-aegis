@@ -33,6 +33,9 @@ FIDO2-authenticated human approval regardless of token.
 - No cloud account, hardware, worktrees or agents have been created.
 - **Tranche A (local code only) done:** fail-closed gate-client contract with
   real Ed25519 verification and 15 passing tests. See `docs/FEASIBILITY.md`.
+- **Tranche B (local code only) done:** identity secret scanner + OIDC lifetime
+  policy (14 tests) and audit CI gate with S>=5 blocking (6 tests). Self-scan
+  of this repo returns PASS.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per
   `Q1_2027_TARGET_DECISION.md`.
 - Not a revenue engine; strategic value is hardening the Qat Lab estate and

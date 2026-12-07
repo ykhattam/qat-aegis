@@ -39,6 +39,8 @@ FIDO2-authenticated human approval regardless of token.
 - **Tranche C (local code only) done:** telemetry PII redaction and per-source
   quarantine (12 tests) plus a redteam flood simulator (3 tests, 0% drop).
   `vector.toml.example` parses but is not Vector-runtime-tested.
+- **53 local tests passing.** Innovation status: reference architecture, not
+  yet a defensible novel method — see `docs/INNOVATION.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per
   `Q1_2027_TARGET_DECISION.md`.
 - Not a revenue engine; strategic value is hardening the Qat Lab estate and
@@ -50,6 +52,7 @@ FIDO2-authenticated human approval regardless of token.
 
 - `SPEC.md` — decomposed v4.2 specification.
 - `docs/DECOMPOSITION.md` — decision record and open verification items.
-- `docs/FEASIBILITY.md` — Gate 0 verification results and Tranche A scope.
+- `docs/FEASIBILITY.md` — Gate 0 verification results and local tranche status.
+- `docs/INNOVATION.md` — prior art, novelty dimensions and honest gaps.
 - `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
   worktree homes for the five remaining agents plus the gate client adapter.

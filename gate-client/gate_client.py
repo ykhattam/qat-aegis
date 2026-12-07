@@ -8,6 +8,7 @@ to Bermuth `gate/`.
 from __future__ import annotations
 
 import json
+import math
 import time
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping
@@ -90,6 +91,9 @@ class GateClient:
         missing = [key for key in (*TOKEN_FIELDS, "signature") if key not in token]
         if missing:
             return _deny(f"missing field: {missing[0]}")
+        unexpected = set(token) - {*TOKEN_FIELDS, "signature"}
+        if unexpected:
+            return _deny(f"unsigned extra field: {sorted(unexpected)[0]}")
 
         action = token["action"]
         target = token["target"]
@@ -131,6 +135,8 @@ class GateClient:
         expires = token["ttl_expires_at"]
         if isinstance(expires, bool) or not isinstance(expires, (int, float)):
             return _deny("invalid ttl_expires_at")
+        if not math.isfinite(expires):
+            return _deny("non-finite ttl_expires_at")
         if expires <= self._now():
             return _deny("expired token")
 

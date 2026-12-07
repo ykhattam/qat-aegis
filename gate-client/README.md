@@ -15,6 +15,7 @@ Files:
 
 - `gate_client.py` — dependency-free, fail-closed contract validator.
 - `ed25519_verifier.py` — Ed25519 signature adapter (`cryptography>=41`).
-- `tests/test_gate_client.py` — 15 tests covering every denial invariant.
+- `tests/test_gate_client.py` — 18 tests covering every denial invariant,
+  including unsigned extra fields and non-finite TTLs.
 
 Run: `cd gate-client && python3 -m unittest discover -s tests`

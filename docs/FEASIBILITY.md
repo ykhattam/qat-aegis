@@ -39,19 +39,19 @@ hardware purchase, cloud account or agent swarm is authorized.
 
 ## Calendar
 
-Today 2026-12-04. CASMI closes 2026-12-14; NFL 2027-01-06; Name That LLM
+Updated 2026-12-08. CASMI closes 2026-12-14; NFL 2027-01-06; Name That LLM
 2027-01-14; GGA owns the 2027-01-21 → 04-18 slot with a 2027-03-01 final.
 A 30-day adversarial bake cannot complete inside the near-term windows.
 
 ## Decision
 
-Proceed only with **Tranche A — local code and design**, which is what this
-memo plus `gate-client/` deliver. Defer custody, cloud provisioning, hardware
+Local tranches A–C are complete. Defer custody, cloud provisioning, hardware
 and the 5-agent swarm until after CASMI and an explicit scheduling decision.
 
-Tranche A completed:
-
-- `gate-client/gate_client.py` — fail-closed contract validator (signature,
-  issuer, target, count, dual-source criticality, TTL, Tier-2 approval).
-- `gate-client/ed25519_verifier.py` — real Ed25519 adapter.
-- 15 contract tests passing (`python3 -m unittest discover -s tests`).
+- **A:** fail-closed gate client (18 tests) + Ed25519 adapter.
+- **B:** identity secret scanner and OIDC lifetime policy (14 tests) + audit
+  CI gate with S≥5 blocking (6 tests). Self-scan PASS.
+- **C:** telemetry redaction and per-source quarantine (12 tests) + redteam
+  flood simulation (3 tests, 0% global drop). Vector template parses only.
+- Bermuth's gate issuer and OPA v1.23.0 bundle are verified in that repository
+  (11/11 Rego tests, 8 interop tests).

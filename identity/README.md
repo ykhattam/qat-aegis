@@ -16,5 +16,9 @@ and no commit containing high-entropy static strings. `.env` secrets are purged.
 - `tests/` — 14 stdlib unittest tests. Run:
   `python3 -m unittest discover -s identity/tests`
 
+Known limitation: the entropy heuristic skips tokens containing `/` to avoid
+file-path false positives; pattern detectors still cover the common secret
+formats, but a base64 secret containing `/` may evade the entropy check.
+
 Cloud/OIDC integration and OpenBao provisioning remain human-gated and are not
 implemented here.

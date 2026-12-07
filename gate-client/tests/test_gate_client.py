@@ -80,6 +80,15 @@ class GateClientTests(unittest.TestCase):
     def test_denies_wrong_issuer(self):
         self.assertFalse(self.client.accept(signed(issuer="someone-else")))
 
+    def test_denies_unsigned_extra_field(self):
+        self.assertFalse(self.client.accept(signed(extra_field="unsigned")))
+
+    def test_denies_nan_expiry(self):
+        self.assertFalse(self.client.accept(signed(ttl_expires_at=float("nan"))))
+
+    def test_denies_infinite_expiry(self):
+        self.assertFalse(self.client.accept(signed(ttl_expires_at=float("inf"))))
+
     def test_denies_malformed_signature(self):
         token = signed()
         token["signature"] = "not base64!!"

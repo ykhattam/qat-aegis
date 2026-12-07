@@ -27,7 +27,7 @@ Zervan-Gate component to **Bermuth Vector** as `platforms/bermuth-vector/gate/`.
 | Canary chains and Poisson rotation | Token issuance / verification contract |
 | Gate client adapter, Tier-1 execution | Signed policy bundle signing and verification |
 
-## Interface contract (to be implemented by both repos)
+## Interface contract (implemented; verified by interop tests)
 
 1. Qat-Aegis sends `{action, target, criticality_cloud, criticality_identity, ttl, request_id}`.
 2. Bermuth gate validates against signed read-only policy, returns
@@ -63,4 +63,8 @@ Zervan-Gate component to **Bermuth Vector** as `platforms/bermuth-vector/gate/`.
       semantically invalid values).
 - [ ] Price 3 hardware FIDO2 keys and the x86 fallback; correct the `$0.00/mo`
       claim to "~$0/mo conditional, non-zero upfront/fallback exposure".
-- [ ] Re-check 10–15 human-hour budget against CASMI (Dec 14) and GGA ramp.
+- [ ] Re-check 10–15 human-hour budget against CASMI (Dec 14, six days out on
+      2026-12-08) and GGA ramp.
+- [ ] Prior-art differentiation: NVIDIA Nomos (OPA + signed single-use Writ +
+      blast radius + receipts) and OpenClause (default-deny OPA + HITL +
+      audit) already cover the core gate pattern. See `docs/INNOVATION.md`.

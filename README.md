@@ -61,5 +61,7 @@ FIDO2-authenticated human approval regardless of token.
 - `docs/INNOVATION.md` — prior art, novelty dimensions and honest gaps.
 - `docs/PRIOR_ART.md` — mechanism-level innovations extracted from Nomos, AGT,
   OpenClause and the AIS calibration paper.
+- `docs/GATE0_RUNBOOK.md` — human-only custody/deployment checklist.
+- `scripts/rehearsal.py` — local end-to-end dry run (9/9 checks, dev keys).
 - `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
   worktree homes for the five remaining agents plus the gate client adapter.

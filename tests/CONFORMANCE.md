@@ -32,5 +32,8 @@ done
 python3 audit/ci_checks.py --root .
 ```
 
+Local end-to-end rehearsal: `python3 scripts/rehearsal.py` — 9/9 checks passed
+on 2026-12-08 (dev keys, fixed clock). This is a dry run, not deployment proof.
+
 Open conformance gaps: WORM test-delete rejection, PQC MTU check, eBPF smoke
 test, Vector runtime validation, kill-switch drill, canary FP/recall data.

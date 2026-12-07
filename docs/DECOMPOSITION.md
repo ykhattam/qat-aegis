@@ -67,4 +67,6 @@ Zervan-Gate component to **Bermuth Vector** as `platforms/bermuth-vector/gate/`.
       2026-12-08) and GGA ramp.
 - [ ] Prior-art differentiation: NVIDIA Nomos (OPA + signed single-use Writ +
       blast radius + receipts) and OpenClause (default-deny OPA + HITL +
-      audit) already cover the core gate pattern. See `docs/INNOVATION.md`.
+      audit) already cover the core gate pattern; AGT and AIS cover the SRE and
+      canary-calibration dimensions. See `docs/INNOVATION.md` and
+      `docs/PRIOR_ART.md`.

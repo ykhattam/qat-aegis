@@ -10,6 +10,9 @@ measurable method** plus **comparative evidence**. Code alone cannot do that.
 
 ## Prior art (checked 2026-12-08)
 
+Full mechanism-level extraction, including Microsoft Agent Governance Toolkit,
+OpenClause and the AIS calibration paper, is in `docs/PRIOR_ART.md`.
+
 - **NVIDIA/Nomos** — OPA evaluation of proposed agent actions, signed single-use
   *Writ of Execution*, blast-radius checks, signed receipts
   (`github.com/NVIDIA/Nomos`). This is essentially the Zervan-Gate token model.

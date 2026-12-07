@@ -54,5 +54,7 @@ FIDO2-authenticated human approval regardless of token.
 - `docs/DECOMPOSITION.md` — decision record and open verification items.
 - `docs/FEASIBILITY.md` — Gate 0 verification results and local tranche status.
 - `docs/INNOVATION.md` — prior art, novelty dimensions and honest gaps.
+- `docs/PRIOR_ART.md` — mechanism-level innovations extracted from Nomos, AGT,
+  OpenClause and the AIS calibration paper.
 - `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
   worktree homes for the five remaining agents plus the gate client adapter.

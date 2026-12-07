@@ -51,10 +51,16 @@ Zervan-Gate component to **Bermuth Vector** as `platforms/bermuth-vector/gate/`.
 - [x] `X25519MLKEM768` is a TLS 1.3 hybrid KEM (RFC 10024 / OpenSSL 3.5), not
       an `age` file-encryption primitive — channel design recorded in
       `docs/FEASIBILITY.md` (TLS channel + wrapped per-batch AES-256-GCM keys).
-- [x] OPA v1.23.0 exists (GitHub release 2026-11-26) and is now pinned in
-      Bermuth `gate/policy/README.md`; `opa test` is still UNVERIFIED locally
-      because no OPA binary is installed.
+- [x] OPA v1.23.0 verified end-to-end in Bermuth: checksum-matched official
+      binary, `opa fmt --fail` / `opa check` / `opa test -v` (11/11, including
+      all four negative denials), signed bundle build with negative controls.
+      `opa verify` is not a v1.23.0 subcommand — verification uses
+      `opa build --verification-key`. GBNF parsed by llama-cli. Details in
+      `bermuth-vector/gate/policy/README.md`.
 - [ ] Confirm eBPF support on Ampere Ubuntu.
+- [ ] Strict JSON Schema validation of real SLM pipeline output (GBNF shape
+      was exercised; the 1.5B local model produced schema-shaped but
+      semantically invalid values).
 - [ ] Price 3 hardware FIDO2 keys and the x86 fallback; correct the `$0.00/mo`
       claim to "~$0/mo conditional, non-zero upfront/fallback exposure".
 - [ ] Re-check 10–15 human-hour budget against CASMI (Dec 14) and GGA ramp.

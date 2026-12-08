@@ -81,6 +81,54 @@ Each item below needs a signed evidence bundle and a reviewer:
 | Short-lived CI credentials | OIDC config + TTL check |
 | OPA denial suite | `opa test -v` output and signed bundle |
 
+## Zero-cost variant — pressure-tested caveats (2026-12-08)
+
+### 1. OCI reclamation — the short burst does not work
+
+The rule uses the **95th percentile** of CPU plus network plus memory over 7
+days (memory applies only to A1). A 5-minute `stress-ng` run every 6 days is
+about 0.05% of samples in the window; you need roughly **5% of samples above
+20%** (≈8.4 hours per 7-day window) to move the 95th percentile. Use
+`stress-ng --cpu 1 --timeout 300` only as a smoke test, not as the mitigation.
+
+Preferred mitigation: **PAYG** (card attached, but $0 while inside Always Free
+limits) removes idle reclamation; keep the $1 alert. If staying on pure Always
+Free, sustain ~25% CPU on one OCPU (≈186 OCPU-hr/mo, ~12% of the 1,500 allowance)
+or accept the reclamation risk.
+
+### 2. Tailscale ACL ceiling
+
+Personal plan is free for non-commercial use: 6 users, unlimited personal
+devices, **3 ACL groups**, 50 tagged resources. If segmentation later needs
+mgmt → secrets, mgmt → telemetry, secrets → telemetry plus customer tenants,
+three groups will not express it.
+
+Workaround: run **Headscale** (OSS control plane, compatible with Tailscale
+clients) on the A1 — no 3-group ceiling — but you then own the control plane,
+DERP, backups and upgrades. Start flat with 3 groups; move to Headscale only
+when a concrete segmentation requirement appears.
+
+### 3. eBPF on Ampere — verify, don't assume
+
+Do **not** assume kernel 6.8 is required. Tetragon supports 4.19+ and recommends
+arm64 **5.10 or later**; 5.15 is in its tested kernel matrix. Check the actual
+image at boot (`uname -r`) — Ubuntu 24.04 images may already ship 6.8.
+
+Verification commands:
+
+```
+tetra probe config          # CONFIG_DEBUG_INFO_BTF, BPF_JIT, CGROUP options
+sudo tetra probe            # runtime feature probe
+ls -l /sys/kernel/btf/vmlinux
+cat /sys/kernel/security/lockdown   # must not be confidentiality
+```
+
+Falco has no `modern_ebpf=false` toggle. Its engines are `kmod`, `modern_ebpf`,
+`replay` and `nodriver`; `nodriver` means **no live kernel events**, not
+"userspace-only telemetry". If modern eBPF fails on the image, use `kmod`; if
+neither works, fall back to userspace Vector/OTel telemetry and record the eBPF
+dimension as UNVERIFIED.
+
 ## What I cannot do from here
 
 Open the cloud accounts, buy or enroll FIDO2 keys, run `tofu apply`, bind

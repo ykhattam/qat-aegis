@@ -9,6 +9,9 @@ tooling and states the custody downgrade explicitly.
 ## What is usable today
 
 - `python3 scripts/rehearsal.py` — 9/9 local end-to-end checks (dev keys).
+- `python3 scripts/activate.py --out /mnt/data/tmp/opencode/qat-aegis-run` —
+  processes a real event stream through redaction, quarantine, gate, simulated
+  action ledger and signed evidence. All actions are simulated.
 - `python3 audit/ci_checks.py --root .` — secret/OIDC CI gate.
 - `python3 audit/evidence.py sign ... / verify ...` — signed decision bundles.
 - Bermuth issuer + Qat gate client, including extension fields and verdicts.

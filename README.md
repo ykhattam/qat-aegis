@@ -43,7 +43,9 @@ FIDO2-authenticated human approval regardless of token.
   three-valued verdicts, and independently verifiable signed evidence bundles.
 - **Coordinated rollout ready:** the client accepts Bermuth's opt-in extension
   fields; the issuer flag remains off until you canary it.
-- **73 local tests passing.** Innovation status: reference architecture, not
+- **Activation layer:** `scripts/activate.py` runs events through redaction,
+  quarantine, gate, simulated action ledger and signed evidence.
+- **77 local tests passing.** Innovation status: reference architecture, not
   yet a defensible novel method — see `docs/INNOVATION.md`. Conformance map:
   `tests/CONFORMANCE.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per

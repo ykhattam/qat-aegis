@@ -68,6 +68,7 @@ FIDO2-authenticated human approval regardless of token.
 - `docs/GATE0_RUNBOOK.md` — human-only custody/deployment checklist.
 - `docs/PERSONAL_MODE.md` — zero-hardware personal use with explicit deviations.
 - `docs/DEMAND_TEST.md` — guardrailed demand discovery, allowed/disallowed claims.
+- `docs/DEBATE_PREP.md` — honest answers and questions for TK's review.
 - `scripts/rehearsal.py` — local end-to-end dry run (9/9 checks, dev keys).
 - `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
   worktree homes for the five remaining agents plus the gate client adapter.

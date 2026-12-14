@@ -25,7 +25,8 @@ One-shot acceptance: `bash scripts/final_check.sh`.
 ## Post-release addendum (2026-12-14)
 
 A synthetic conformal calibration study was added to `redteam/` with 6 tests;
-total local tests are now 83. It is a model study, not evidence, and does not
+total local tests are now 85 after adding the self-attack probe. It is a model
+study, not evidence, and does not
 change the v1.0-PERSONAL status or any claim above.
 
 ## Deliberately not finished

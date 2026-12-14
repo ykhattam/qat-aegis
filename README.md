@@ -49,7 +49,8 @@ FIDO2-authenticated human approval regardless of token.
   quarantine, gate, simulated action ledger and signed evidence.
 - **Post-release research:** synthetic conformal calibration study (`redteam/calibration.py`,
   6 tests); see `docs/CALIBRATION_METHOD.md`. Results are not deployment evidence.
-- **83 local tests passing.** Innovation status: reference architecture, not
+- **Self-attack probe:** 16 synthetic adversarial cases, 16/16 defenses held.
+- **85 local tests passing.** Innovation status: reference architecture, not
   yet a defensible novel method — see `docs/INNOVATION.md`. Conformance map:
   `tests/CONFORMANCE.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per

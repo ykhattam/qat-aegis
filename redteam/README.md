@@ -14,7 +14,10 @@ and >95% synthetic multi-hop recall.
 - `flood_sim.py` — deterministic noisy-source flood against the telemetry
   quarantine buffer. Current run: 2,090 events, 0 dropped, drop rate 0.0%
   (gate <1% PASS). CLI: `python3 redteam/flood_sim.py`.
-- `tests/` — 9 tests covering flood behaviour and synthetic calibration.
+- `self_attack.py` — 16 adversarial probes against our own gate contract;
+  currently 16/16 defenses held. Report and signed evidence written to
+  `/mnt/data/tmp/opencode/qat-aegis-self-attack`.
+- `tests/` — 11 tests covering flood behaviour, calibration and self-attack.
 - `calibration.py` — split-conformal study comparing per-session vs cumulative
   cross-session detection at a 1% FP target. See `docs/CALIBRATION_METHOD.md`.
   Results are synthetic, not deployment evidence.

@@ -17,4 +17,5 @@ and >95% synthetic multi-hop recall.
 - `tests/` — 3 tests covering global drop rate, quarantine of the noisy source
   and the small-queue control case.
 
-Canary-chain FP/recall calibration has not been implemented yet.
+Canary-chain FP/recall calibration has not been implemented yet. See
+`STAGING_PLAN.md` for the accepted, deferred staging-twin design.

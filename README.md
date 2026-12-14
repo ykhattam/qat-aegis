@@ -50,7 +50,9 @@ FIDO2-authenticated human approval regardless of token.
 - **Post-release research:** synthetic conformal calibration study (`redteam/calibration.py`,
   6 tests); see `docs/CALIBRATION_METHOD.md`. Results are not deployment evidence.
 - **Self-attack probe:** 16 synthetic adversarial cases, 16/16 defenses held.
-- **85 local tests passing.** Innovation status: reference architecture, not
+- **Qat Lab redaction gap closed:** 9-digit RIN and 14-digit national ID are now
+  stripped from telemetry.
+- **87 local tests passing.** Innovation status: reference architecture, not
   yet a defensible novel method — see `docs/INNOVATION.md`. Conformance map:
   `tests/CONFORMANCE.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per
@@ -72,6 +74,7 @@ FIDO2-authenticated human approval regardless of token.
 - `docs/PERSONAL_MODE.md` — zero-hardware personal use with explicit deviations.
 - `docs/DEMAND_TEST.md` — guardrailed demand discovery, allowed/disallowed claims.
 - `docs/DEBATE_PREP.md` — honest answers and questions for TK's review.
+- `docs/APPLICATION_ROADMAP.md` — levels from local Qat Lab use to deployment.
 - `scripts/rehearsal.py` — local end-to-end dry run (9/9 checks, dev keys).
 - `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
   worktree homes for the five remaining agents plus the gate client adapter.

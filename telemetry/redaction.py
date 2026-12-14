@@ -10,6 +10,8 @@ EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 PHONE = re.compile(r"(?<!\d)(?:\+\d{1,3}[- ]?)?01\d{9}(?!\d)")
 CARD = re.compile(r"\b(?:\d[ -]?){13,19}\b")
+EGYPT_RIN = re.compile(r"\b\d{9}\b")
+EGYPT_NATIONAL_ID = re.compile(r"\b\d{14}\b")
 FIELDS = {
     "password", "passwd", "secret", "token", "api_key", "apikey",
     "access_token", "authorization", "email", "phone", "mobile", "ssn",
@@ -40,7 +42,9 @@ def redact_text(text: str) -> str:
     def card_sub(match: re.Match[str]) -> str:
         return "[REDACTED:card]" if luhn(match.group(0)) else match.group(0)
 
-    return CARD.sub(card_sub, text)
+    text = CARD.sub(card_sub, text)
+    text = EGYPT_NATIONAL_ID.sub("[REDACTED:national_id]", text)
+    return EGYPT_RIN.sub("[REDACTED:rin]", text)
 
 
 def redact_event(event: Any) -> Any:

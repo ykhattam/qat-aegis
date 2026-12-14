@@ -14,8 +14,10 @@ and >95% synthetic multi-hop recall.
 - `flood_sim.py` — deterministic noisy-source flood against the telemetry
   quarantine buffer. Current run: 2,090 events, 0 dropped, drop rate 0.0%
   (gate <1% PASS). CLI: `python3 redteam/flood_sim.py`.
-- `tests/` — 3 tests covering global drop rate, quarantine of the noisy source
-  and the small-queue control case.
+- `tests/` — 9 tests covering flood behaviour and synthetic calibration.
+- `calibration.py` — split-conformal study comparing per-session vs cumulative
+  cross-session detection at a 1% FP target. See `docs/CALIBRATION_METHOD.md`.
+  Results are synthetic, not deployment evidence.
 
 Canary-chain FP/recall calibration has not been implemented yet. See
 `STAGING_PLAN.md` for the accepted, deferred staging-twin design.

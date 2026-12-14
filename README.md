@@ -47,7 +47,9 @@ FIDO2-authenticated human approval regardless of token.
   fields; the issuer flag remains off until you canary it.
 - **Activation layer:** `scripts/activate.py` runs events through redaction,
   quarantine, gate, simulated action ledger and signed evidence.
-- **77 local tests passing.** Innovation status: reference architecture, not
+- **Post-release research:** synthetic conformal calibration study (`redteam/calibration.py`,
+  6 tests); see `docs/CALIBRATION_METHOD.md`. Results are not deployment evidence.
+- **83 local tests passing.** Innovation status: reference architecture, not
   yet a defensible novel method — see `docs/INNOVATION.md`. Conformance map:
   `tests/CONFORMANCE.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per

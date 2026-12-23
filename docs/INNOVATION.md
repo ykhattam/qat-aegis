@@ -56,6 +56,38 @@ OpenClause and the AIS calibration paper, is in `docs/PRIOR_ART.md`.
 5. **Disclose and license.** Add a LICENSE, publish the artifact and results,
    and obtain independent review before using words like "novel" externally.
 
+## Paradigm intake rule (2026-12-24)
+
+Qat-Aegis already composes more paradigms than it has evidence for: signed
+execution tokens, OPA policy evaluation, replay/rate state, dual-source
+criticality, three-valued verdicts, redaction, per-source quarantine, signed
+evidence bundles, OIDC/JIT TTL policy, split-conformal calibration, and
+(spec-only) canaries, WORM, PQC, SPIFFE and eBPF. Adding another paradigm does
+not close any of the ten gaps above; it widens the unmeasured surface.
+
+A new paradigm earns a place in code only if **all three** hold:
+
+1. It closes a named, unmet requirement in `APPLICATION_ROADMAP.md` Level 1 or
+   `GATE0_RUNBOOK.md` — not a generic security capability.
+2. It is falsifiably testable locally at $0 with synthetic data.
+3. It displaces, or is measured against, an existing component on the same
+   attack suite.
+
+Otherwise it goes in `docs/PRIOR_ART.md` as a note, not into the runtime.
+
+### The only two research tracks worth deepening now
+
+- **Two-sided canary calibration on a benign corpus plus held-out attack
+  traces** (gap #4): the single genuine novelty candidate. Current evidence is
+  a Gaussian model study in `redteam/calibration.py`, not a measurement.
+- **Comparative evaluation against a named baseline** (gap #3): run the same
+  prompt-injection / log-injection / denial-of-wallet suite against Nomos or
+  OpenClause and report FP, false-allow and latency with confidence intervals.
+
+Both are local, zero-cost and evidence-generating. New frameworks, IDEs,
+monitoring stacks, crypto schemes or policy languages are **deferred** until a
+Level 1 pilot or Gate 0 unlock creates a concrete requirement.
+
 ## Bottom line
 
 Steps 1–3 are local work I can help with. Step 4 needs your custody actions and

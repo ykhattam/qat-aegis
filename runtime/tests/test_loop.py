@@ -59,6 +59,19 @@ class RuntimeLoopTests(unittest.TestCase):
             self.assertEqual(summary["quarantined"], 3)
             self.assertEqual(summary["allowed"], 1)
 
+    def test_high_risk_routes_to_approval_not_denial(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            high_risk = dict(event(1), risk_score=9)
+            summary = run([high_risk], tmp, now=lambda: NOW)
+            self.assertEqual(summary["allowed"], 0)
+            self.assertEqual(summary["require_approval"], 1)
+            self.assertEqual(summary["denied"], 0)
+            rows = [
+                json.loads(line)
+                for line in (Path(tmp) / "approvals.jsonl").read_text().splitlines()
+            ]
+            self.assertEqual(rows[0]["decision"], "require_approval")
+
     def test_every_evidence_bundle_verifies(self):
         with tempfile.TemporaryDirectory() as tmp:
             run([event(1), event(2, "host_isolation")], tmp, now=lambda: NOW)

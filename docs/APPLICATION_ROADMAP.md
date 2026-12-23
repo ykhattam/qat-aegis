@@ -5,10 +5,16 @@
 `v1.0-PERSONAL`: 87 local tests, self-attack 16/16, synthetic calibration study,
 signed evidence bundles, activation runtime, zero spend.
 
-## Level 1 — apply locally to Qat Lab (zero cost, recommended next)
+## Level 1 — apply locally to Qat Lab (zero cost, **implemented 2026-12-24**)
 
 Goal: real Qat Lab invoice decisions pass through the gate and produce signed
 evidence — without changing Qat Lab's inference code.
+
+Delivered: `adapters/qat_lab.py`, `scripts/qat_lab_activate.py`, synthetic
+fixtures, 8 adapter tests and an approval-routing fix in `runtime/loop.py`
+(`ApprovalRequired` now yields `require_approval` instead of `deny`). Verified
+on synthetic invoices: 2 allow, 1 require_approval, 1 deny, 4 valid signed
+bundles, zero PII leaks. No client invoice data was used.
 
 - Build an adapter from `EgyptianInvoiceSchema` (`qat_lab_pipeline/schema.py`)
   to the runtime event shape:

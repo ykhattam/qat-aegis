@@ -25,7 +25,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey 
 from ed25519_verifier import make_verifier  # noqa: E402
 from evidence import sign_bundle, verify_bundle  # noqa: E402
 from gate_client import GateClient  # noqa: E402
-from issuer import GateIssuer, PolicyViolation, RateLimiter  # noqa: E402
+from issuer import ApprovalRequired, GateIssuer, PolicyViolation, RateLimiter  # noqa: E402
 from overflow import QuarantineBuffer  # noqa: E402
 from redaction import redact_event  # noqa: E402
 from replay import ReplayCache  # noqa: E402
@@ -101,6 +101,19 @@ def run(
         }
         try:
             token = issuer.issue_token(request, now=current)
+        except ApprovalRequired as exc:
+            decision_doc = {
+                "index": index,
+                "source": source,
+                "action": action,
+                "target": target,
+                "message": cleaned.get("message", ""),
+                "decision": "require_approval",
+                "reason": exc.reason,
+            }
+            approvals.append(decision_doc)
+            bundles.append(sign_bundle(decision_doc, evidence_key, now=current))
+            continue
         except PolicyViolation as exc:
             decision_doc = {
                 "index": index,

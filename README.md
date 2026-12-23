@@ -52,7 +52,10 @@ FIDO2-authenticated human approval regardless of token.
 - **Self-attack probe:** 16 synthetic adversarial cases, 16/16 defenses held.
 - **Qat Lab redaction gap closed:** 9-digit RIN and 14-digit national ID are now
   stripped from telemetry.
-- **87 local tests passing.** Innovation status: reference architecture, not
+- **Level 1 Qat Lab adapter implemented (2026-12-24):** reversible flag actions,
+  dual-source criticality, VAT/amount risk routing, signed evidence and PII leak
+  check on synthetic invoices. See `adapters/README.md`.
+- **95 local tests passing.** Innovation status: reference architecture, not
   yet a defensible novel method — see `docs/INNOVATION.md`. Conformance map:
   `tests/CONFORMANCE.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per
@@ -75,6 +78,7 @@ FIDO2-authenticated human approval regardless of token.
 - `docs/DEMAND_TEST.md` — guardrailed demand discovery, allowed/disallowed claims.
 - `docs/DEBATE_PREP.md` — honest answers and questions for TK's review.
 - `docs/APPLICATION_ROADMAP.md` — levels from local Qat Lab use to deployment.
+- `adapters/README.md` — Level 1 Qat Lab adapter contract and CLI.
 - `scripts/rehearsal.py` — local end-to-end dry run (9/9 checks, dev keys).
 - `infra/`, `identity/`, `telemetry/`, `redteam/`, `audit/`, `gate-client/` —
   worktree homes for the five remaining agents plus the gate client adapter.

@@ -29,6 +29,14 @@ total local tests are now 87 after adding the self-attack probe and Egyptian
 ID redaction. It is a model study, not evidence, and does not
 change the v1.0-PERSONAL status or any claim above.
 
+## Level 1 addendum (2026-12-24)
+
+Added `adapters/qat_lab.py`, `scripts/qat_lab_activate.py`, synthetic fixtures
+and 8 tests, plus an `ApprovalRequired` routing fix in `runtime/loop.py`.
+Total local tests: 95. Uses synthetic identifiers only; no client invoice data,
+no changes to Qat Lab, no deployment. Does not change v1.0-PERSONAL status or
+any Gate 0 deviation.
+
 ## Deliberately not finished
 
 These require money, hardware, cloud or measured data and are **not** claimed:

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Qat-Aegis gate mark">
+  <title>Qat-Aegis</title>
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M8 55V26L32 9l24 17v29"/>
+    <path d="M20 55V32h24v23"/>
+  </g>
+  <circle cx="32" cy="42" r="4" fill="#4fd1a5"/>
+</svg>

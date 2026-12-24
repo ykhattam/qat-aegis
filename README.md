@@ -1,6 +1,7 @@
 # Qat-Aegis (v4.2 — decomposed)
 
 Release status: **v1.0-PERSONAL** (`RELEASE.md`). Acceptance: `bash scripts/final_check.sh`.
+License: MIT. Project page: `https://ykhattam.github.io/qat-aegis/` (documentation only; no deployment claim).
 
 **Novel project — pre-Gate-0. Created 2026-12-04.** Canonical path:
 `research/qat-aegis/` (compat link at `projects_dev/qat-aegis`).

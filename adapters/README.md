@@ -37,6 +37,13 @@ evidence bundles and zero PII leaks.
 
 ## Boundaries
 
-No client invoice data without consent; no real filing/payment actions; no
-cloud account; no changes to Qat Lab. Allowlist values in this repo are
-synthetic fixtures, never real RINs.
+**Zero-persistence conflict:** Qat Lab's headline guarantee is "Invoice Data
+Zero Persistence — no logs, cloud storage, or telemetry". This adapter writes
+a ledger and signed evidence bundles containing invoice numbers, amounts and
+risk scores. Even though RIN and receiver ID are stripped, that is persistence.
+Never enable it on real client invoices as part of Qat Lab's default pipeline;
+it requires explicit, separate opt-in and consent, and must be presented as a
+separate experiment, not a Qat Lab feature.
+
+Also: no real filing/payment actions; no cloud account; no changes to Qat Lab.
+Allowlist values in this repo are synthetic fixtures, never real RINs.

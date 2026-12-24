@@ -12,6 +12,29 @@ making claims that cannot be substantiated. This is discovery, not marketing.
 
 Do not bundle them into one "complete security platform" claim.
 
+### Co-marketing boundary (2026-12-24)
+
+Qat Lab and Qat-Aegis are **adjacent, not one product**. Three reasons:
+
+1. **Promise conflict:** Qat Lab's headline guarantee is `Invoice Data Zero
+   Persistence` — "no logs, cloud storage, or telemetry". Qat-Aegis Level 1
+   produces a ledger and signed evidence bundles from invoice-derived events
+   (amount, invoice number, risk score). Even with RIN/receiver ID stripped,
+   that is persistence. Running the adapter on real client invoices would
+   contradict Qat Lab's guarantee unless explicitly opt-in with consent.
+2. **Different jobs and buyers:** Qat Lab is an on-prem Egyptian invoice
+   extraction alpha for finance/ETA workflows (with a signed waiver and known
+   Arabic-OCR limits); Qat-Aegis is a dev-only agent-action gate prototype for
+   security/dev audiences.
+3. **Maturity asymmetry:** Qat Lab has a working product story; Qat-Aegis has
+   10 unmeasured innovation gaps and Gate 0 FAIL. Co-marketing would attach
+   unverified security claims to a credible invoice tool.
+
+Allowed: mention the adapter as an **optional, separate, consent-gated local
+experiment** — never as part of Qat Lab's default pipeline or as a bundled
+"complete security platform". Keep Qat Lab's zero-persistence guarantee intact
+and unqualified.
+
 ## Allowed claims
 
 - "Local prototype that gates agent actions with signed, single-use tokens."

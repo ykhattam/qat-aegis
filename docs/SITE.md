@@ -23,6 +23,20 @@ Verify every claim against `docs/DEMAND_TEST.md` and `RELEASE.md`. Never add
 FIDO2, WORM, PQC, SPIFFE, compliance, novelty or benchmark claims without
 signed evidence.
 
+## Design freeze (2026-12-24)
+
+- **Aesthetics:** Qat-Aegis now shares Qat Lab's "dark void brutalism" system.
+  Both sites are visually coherent. Further redesign is deferred until demand
+  signals exist; do not re-theme either site on taste alone.
+- **Fonts:** keep system-local display and monospace stacks. Qat Lab's system
+  explicitly avoids external font egress; loading webfonts would add network
+  dependencies and weaken its zero-egress posture.
+- **Paradigms / features:** no new paradigms on either site. The intake rule in
+  `docs/INNOVATION.md` requires a named unmet requirement, $0 falsifiable
+  testing and displacement or measured comparison against an existing component.
+- **Only real visual gap:** Aegis's `og:image` is the SVG emblem rather than a
+  1200x630 social preview like Qat Lab's. Optional, low priority, no claims.
+
 ## Pages configuration (no workflow needed)
 
 GitHub → repository **Settings → Pages → Build and deployment**:

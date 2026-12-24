@@ -35,6 +35,13 @@ experiment** — never as part of Qat Lab's default pipeline or as a bundled
 "complete security platform". Keep Qat Lab's zero-persistence guarantee intact
 and unqualified.
 
+**Website decision (2026-12-24):** Qat-Aegis uses the same "dark void brutalism"
+design system as Qat Lab's site, but stays on its own domain
+(`ykhattam.github.io/qat-aegis/`), not inside `qatlab.xyz`. Merging sites would
+blur custody and privacy boundaries (Qat Lab's access form sends contact data
+through Resend; Qat-Aegis is a dev-only prototype with a decision ledger) and
+imply one product. Shared aesthetic, separate sites, neutral acknowledgement only.
+
 ## Allowed claims
 
 - "Local prototype that gates agent actions with signed, single-use tokens."

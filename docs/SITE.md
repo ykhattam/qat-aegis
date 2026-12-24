@@ -2,9 +2,16 @@
 
 Source: `docs/index.html`, `docs/assets/style.css`, `docs/assets/logo.svg`.
 
-Static, dependency-free landing page in the aesthetic of comparable developer
-security projects: dark charcoal surface, thin grid, restrained mint accent,
-monospace metadata, and a simple geometric gate mark (`docs/assets/logo.svg`).
+Static, dependency-free landing page in the **Qat Lab visual family** ("dark
+void brutalism"): `#080808` void, `#0F1319` panels, `#222E3D` 1px grid lines,
+`#00FF66` signal green, `#FFB800` amber, sharp corners, uppercase spaced
+wordmark, circular emblem (`docs/assets/logo.svg`), 1px-gap card grids and
+monospace spec blocks. No external fonts, JS, or CDN.
+
+**Separate site, shared aesthetic — not a merged website.** See
+`DEMAND_TEST.md` → "Co-marketing boundary": Qat Lab's zero-persistence
+guarantee conflicts with Qat-Aegis's decision ledger, and the projects have
+different jobs, buyers and maturity. Only the visual language is shared.
 
 **Status: published at `https://ykhattam.github.io/qat-aegis/`** (MIT license,
 public repo). Still **v1.0-PERSONAL / Gate 0 FAIL** — publishing the page does

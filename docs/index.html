@@ -1,175 +1,202 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Qat-Aegis — custodian-gated security substrate for agent actions. Local prototype and reference architecture, v1.0-PERSONAL.">
   <title>Qat-Aegis — custodian-gated action substrate</title>
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <meta name="description" content="Qat-Aegis — custodian-gated security substrate for agent actions. Local prototype and reference architecture, v1.0-PERSONAL.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Qat-Aegis — custodian-gated action substrate">
+  <meta property="og:description" content="Signed single-use execution tokens, dual-source criticality, fail-closed verdicts and signed evidence. Local prototype; Gate 0 FAIL.">
+  <meta property="og:image" content="https://ykhattam.github.io/qat-aegis/assets/logo.svg">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#top">Skip to content</a>
 
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top">
-        <img src="assets/logo.svg" alt="" width="28" height="28">
-        <span>Qat-Aegis</span>
-      </a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#how">how it works</a>
-        <a href="#status">status</a>
-        <a href="#quickstart">quickstart</a>
-        <a href="#docs">docs</a>
-        <a href="https://github.com/ykhattam/qat-aegis">source</a>
+  <header class="site">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="Qat-Aegis gate emblem"><span>Qat-Aegis</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#contract">Contract</a>
+        <a href="#status">Status</a>
+        <a href="#flow">Flow</a>
+        <a href="#docs">Docs</a>
+        <a class="btn" href="#quickstart">Run locally</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <div class="wrap hero" id="top">
-      <span class="eyebrow"><span class="dot"></span>v1.0-PERSONAL &nbsp;·&nbsp; local prototype &nbsp;·&nbsp; Gate 0 FAIL</span>
-      <h1><img class="mark" src="assets/logo.svg" alt="">Qat-Aegis</h1>
-      <p class="lede">
-        A <strong>custodian-gated security substrate</strong> for agent actions.
-        Signed single-use execution tokens, dual-source criticality, fail-closed
-        verdicts, redacted telemetry and verifiable decision evidence —
-        built as an honest, zero-cost local reference architecture.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="#quickstart">Run locally</a>
-        <a class="btn" href="#status">What is verified</a>
+  <main id="top">
+    <div class="container hero">
+      <div>
+        <div class="eyebrow warn">Personal Lab Mode · Gate 0 FAIL</div>
+        <h1>Action governance that verifies before anything runs.</h1>
+        <p class="lead">
+          Qat-Aegis is a <strong>custodian-gated security substrate</strong> for agent actions.
+          Signed single-use tokens, dual-source criticality, fail-closed verdicts,
+          redacted telemetry and verifiable decision evidence — built as an
+          honest, zero-cost local reference architecture.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#quickstart">Run locally</a>
+          <a class="btn-ghost" href="#status">See what is verified</a>
+        </div>
       </div>
-      <div class="notice">
-        STATUS: Personal Lab Mode. No hardware FIDO2 custody, no deployed gatekeeper,
-        no WORM/PQC archive, no production signing key, no 30-day shadow run.
-        Nothing here is a deployed control or a compliance claim.
+      <div class="hero-emblem">
+        <img src="assets/logo.svg" alt="Qat-Aegis circular gate emblem">
+        <div class="hero-caption isolate-ltr">v1.0-personal · ed25519 · opa v1.23.0 · 95 tests</div>
       </div>
     </div>
 
-    <section id="how">
-      <div class="wrap">
-        <p class="section-tag">01 / architecture</p>
-        <h2>Every decision is checked before it can act</h2>
-        <p class="sub">
-          Qat-Aegis never executes raw model output and never writes policy.
-          It sends a bounded action request to the Zervan-Gate issuer (owned by
-          Bermuth Vector), verifies the returned Ed25519 token locally, and
-          records a signed evidence bundle for the verdict.
-        </p>
-        <div class="flow">
-          <div class="step"><span class="idx">01</span><h3>Redact &amp; quarantine</h3><p>Strip PII, Egyptian RIN and national IDs; isolate noisy sources before they starve normal traffic.</p></div>
-          <div class="step"><span class="idx">02</span><h3>Request a token</h3><p>One non-wildcard target, dual-source criticality agreement, bounded TTL, replay-safe identifiers.</p></div>
-          <div class="step"><span class="idx">03</span><h3>Verify &amp; route</h3><p>Fail-closed signature and contract check; three verdicts — allow, require_approval, deny.</p></div>
-          <div class="step"><span class="idx">04</span><h3>Sign evidence</h3><p>Ledger, approvals, denials and independently verifiable signed decision bundles.</p></div>
+    <div class="stats">
+      <div class="container stats-inner">
+        <div class="stat"><b>95</b><span>local tests passing</span></div>
+        <div class="stat"><b>16/16</b><span>self-attack probes held</span></div>
+        <div class="stat"><b>11/11</b><span>OPA v1.23.0 bundle tests</span></div>
+        <div class="stat"><b>0</b><span>production controls deployed</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="contract">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The contract</div>
+          <h2>Every decision is checked before it can act.</h2>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="tag">Signed authority</div><h3>One action, one target</h3><p>Ed25519 execution tokens pin action, non-wildcard target, dual-source criticality and a bounded TTL. A replay cache consumes each nonce once.</p></div>
+          <div class="card"><div class="tag">Three-valued verdict</div><h3>Allow, approve, deny</h3><p>The fail-closed client never executes raw model output. Tier-2 actions and high risk scores route to human approval, never automatic action.</p></div>
+          <div class="card"><div class="tag">Edge hygiene</div><h3>Redact, then quarantine</h3><p>PII, Egyptian RIN and 14-digit national IDs are stripped at the edge; a per-source buffer keeps one noisy source from starving others.</p></div>
+          <div class="card"><div class="tag">Verifiable record</div><h3>Signed decision evidence</h3><p>Every ledger entry, approval and denial gets an independently verifiable signed bundle — no trust in the logger required.</p></div>
+          <div class="card"><div class="tag">CI identity gate</div><h3>Secrets short-lived</h3><p>Static secret scanning, OIDC TTL policy and an S&gt;=5 merge block run before code lands. The repo self-scan passes with no findings.</p></div>
+          <div class="card"><div class="tag">Level 1 bridge</div><h3>Reversible flags only</h3><p>The local Qat Lab adapter emits flag_invoice / clear_invoice_flag on synthetic data. It cannot pay, file or persist client documents.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="status">
-      <div class="wrap">
-        <p class="section-tag">02 / evidence, not claims</p>
-        <h2>What is verified today</h2>
-        <p class="sub">All numbers below are local, reproducible and synthetic. No production telemetry or client data was used.</p>
-        <div class="metrics">
-          <div class="metric"><div class="value">95</div><div class="label">local tests passing</div></div>
-          <div class="metric"><div class="value">16/16</div><div class="label">self-attack probes held</div></div>
-          <div class="metric"><div class="value">11/11</div><div class="label">OPA v1.23.0 bundle tests</div></div>
-          <div class="metric"><div class="value">9/9</div><div class="label">local rehearsal checks</div></div>
+    <section class="section band" id="status">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Honest status</div>
+          <h2>Evidence first. No deployed control.</h2>
         </div>
-        <div class="two-col">
-          <div class="panel ok-title">
-            <h3>Demonstrated locally</h3>
-            <ul>
-              <li>Ed25519 token verification, replay cache, strict field contract</li>
+        <div class="warning">
+          <strong>STATUS:</strong> v1.0-PERSONAL, Personal Lab Mode. No 2-of-3 hardware FIDO2 custody,
+          no gatekeeper VM, no WORM or PQC archive, no production signing key, no eBPF
+          runtime validation, no 30-day shadow run. Not a compliance claim.
+        </div>
+        <div class="split">
+          <div>
+            <div class="list-title ok">Demonstrated locally · synthetic only</div>
+            <ul class="checklist">
+              <li>Ed25519 verification, replay cache, strict field contract</li>
               <li>Three-valued verdicts and human-approval routing</li>
               <li>PII / RIN / national-ID redaction and per-source quarantine</li>
               <li>Signed, independently verifiable evidence bundles</li>
               <li>Secret scanner, OIDC TTL policy, S&gt;=5 merge block</li>
-              <li>Split-conformal calibration <em>model</em> (synthetic Gaussian study)</li>
-              <li>Level 1 Qat Lab invoice adapter, reversible flag actions only</li>
+              <li>Split-conformal calibration model (Gaussian study, not a measurement)</li>
+              <li>Level 1 invoice adapter with reversible flag actions</li>
             </ul>
-          </div>
-          <div class="panel no-title">
-            <h3>Not yet evidenced</h3>
-            <ul>
-              <li>2-of-3 hardware FIDO2 custody (Gate 0 FAIL)</li>
+            <div class="list-title no" style="margin-top:32px">Not yet evidenced</div>
+            <ul class="checklist no">
+              <li>2-of-3 hardware FIDO2 passkeys (Gate 0 FAIL)</li>
               <li>Isolated cloud gatekeeper, Tailscale binding, HSM/KMS key</li>
-              <li>WORM test-delete rejection, hybrid PQC channel and MTU report</li>
-              <li>SPIFFE workload identity, eBPF / Vector runtime validation</li>
+              <li>WORM test-delete rejection, hybrid PQC channel, MTU report</li>
+              <li>SPIFFE workload identity, eBPF / Vector runtime checks</li>
               <li>Real benign corpus and comparative baseline evaluation</li>
               <li>&lt;1% FP / &gt;95% multi-hop recall — targets, not results</li>
-              <li>30-day shadow bake, LICENSE, demand validation</li>
+              <li>30-day shadow bake and demand validation</li>
             </ul>
+          </div>
+          <div class="spec isolate-ltr">
+            <span class="k">RELEASE</span>&nbsp;&nbsp;&nbsp;v1.0-PERSONAL (MIT)<br>
+            <span class="k">CUSTODY</span>&nbsp;&nbsp;&nbsp;<span class="warn">Gate 0 FAIL · no hardware keys</span><br>
+            <span class="k">RUNTIME</span>&nbsp;&nbsp;&nbsp;laptop-only, simulated actions<br>
+            <span class="k">ARCHIVE</span>&nbsp;&nbsp;&nbsp;not deployed (no WORM / PQC)<br>
+            <span class="k">EVIDENCE</span>&nbsp;&nbsp;95 tests · 16/16 self-attack<br>
+            <span class="k">CLAIMS</span>&nbsp;&nbsp;&nbsp;&nbsp;reference architecture only<br>
+            <span class="k">Q1 2027</span>&nbsp;&nbsp;&nbsp;GGA owns the slot
           </div>
         </div>
       </div>
     </section>
 
-    <section id="ownership">
-      <div class="wrap">
-        <p class="section-tag">03 / boundaries</p>
-        <h2>Clear ownership, no bundled claims</h2>
-        <p class="sub">Qat-Aegis is deliberately not a guardrail product and does not own a policy gate. Qat Lab remains an independent invoice-extraction alpha.</p>
-        <table>
-          <thead><tr><th>Component</th><th>Owner</th><th>State</th></tr></thead>
-          <tbody>
-            <tr><td>Zervan-Gate (OPA / GBNF / issuer)</td><td>Bermuth Vector</td><td><span class="tag ok">local contract</span></td></tr>
-            <tr><td>Custody, gatekeeper runtime, telemetry, evidence</td><td>Qat-Aegis</td><td><span class="tag no">Personal Lab Mode</span></td></tr>
-            <tr><td>Qat Lab adapter (reversible invoice flags)</td><td>Qat-Aegis / Qat Lab bridge</td><td><span class="tag ok">synthetic only</span></td></tr>
-            <tr><td>Qat Lab invoice extraction</td><td>Qat Lab</td><td><span class="tag">Alpha Phase 1</span></td></tr>
-          </tbody>
-        </table>
+    <section class="section" id="flow">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">How a decision flows</div>
+          <h2>Four steps, entirely local.</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><h3>Redact &amp; quarantine</h3><p>Strip PII, RIN and national IDs; isolate noisy sources before they starve normal traffic.</p></div>
+          <div class="step"><div class="num">2</div><h3>Request a token</h3><p>One non-wildcard target, dual-source criticality agreement, bounded TTL, replay-safe IDs.</p></div>
+          <div class="step"><div class="num">3</div><h3>Verify &amp; route</h3><p>Fail-closed signature and contract check; allow, require_approval or deny.</p></div>
+          <div class="step"><div class="num">4</div><h3>Sign evidence</h3><p>Ledger, approvals, denials and independently verifiable signed decision bundles.</p></div>
+        </div>
       </div>
     </section>
 
-    <section id="quickstart">
-      <div class="wrap">
-        <p class="section-tag">04 / run it</p>
-        <h2>Local, offline, zero spend</h2>
-        <p class="sub">Python 3 standard library plus <span class="mono">cryptography</span>. No cloud account, no hardware key, no Docker, no network calls.</p>
-<pre><span class="prompt">$</span> bash scripts/final_check.sh
+    <section class="section band" id="boundaries">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Boundaries</div>
+          <h2>Clear ownership, no bundled platform claim.</h2>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="tag">Bermuth Vector</div><h3>Zervan-Gate</h3><p>Owns the OPA policy, GBNF, JSON Schema and issuer. Qat-Aegis verifies tokens and executes nothing from raw model output.</p></div>
+          <div class="card"><div class="tag">Qat-Aegis</div><h3>Custody &amp; runtime</h3><p>Owns redaction, quarantine, replay state, evidence bundles and the personal-lab activation loop — currently local only.</p></div>
+          <div class="card"><div class="tag">Qat Lab</div><h3>Separate project</h3><p>An independent on-prem invoice-extraction alpha with a zero-persistence guarantee. The optional adapter is a separate, consent-gated experiment, not part of its pipeline.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Quickstart</div>
+          <h2>Local, offline, zero spend.</h2>
+        </div>
+        <pre class="isolate-ltr"><span class="prompt">$</span> bash scripts/final_check.sh
 <span class="prompt">$</span> python3 scripts/rehearsal.py
 <span class="prompt">$</span> python3 scripts/activate.py --out ./run
 <span class="prompt">$</span> python3 scripts/qat_lab_activate.py --out ./qat-lab-run
 <span class="prompt">$</span> python3 redteam/self_attack.py
-<span class="comment"># all artifacts are local; all actions are simulated</span></pre>
+<span class="comment"># Python 3 stdlib + cryptography; all actions simulated</span></pre>
       </div>
     </section>
 
-    <section id="docs">
-      <div class="wrap">
-        <p class="section-tag">05 / documentation</p>
-        <h2>Read the honest version</h2>
-        <table>
-          <thead><tr><th>Document</th><th>What it covers</th></tr></thead>
-          <tbody>
-            <tr><td class="mono">SPEC.md</td><td>Decomposed v4.2 specification</td></tr>
-            <tr><td class="mono">RELEASE.md</td><td>v1.0-PERSONAL scope and exclusions</td></tr>
-            <tr><td class="mono">docs/GATE0_RUNBOOK.md</td><td>Human custody checklist and zero-cost caveats</td></tr>
-            <tr><td class="mono">docs/PERSONAL_MODE.md</td><td>Explicit deviations from the full spec</td></tr>
-            <tr><td class="mono">docs/INNOVATION.md</td><td>Prior art, novelty gaps, paradigm intake rule</td></tr>
-            <tr><td class="mono">docs/CALIBRATION_METHOD.md</td><td>Synthetic conformal study and its limits</td></tr>
-            <tr><td class="mono">docs/DEMAND_TEST.md</td><td>Allowed claims, disallowed claims, success criteria</td></tr>
-            <tr><td class="mono">docs/APPLICATION_ROADMAP.md</td><td>Levels from local Qat Lab use to deployment</td></tr>
-          </tbody>
-        </table>
+    <section class="section band" id="docs">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Documentation</div>
+          <h2>Read the honest version.</h2>
+        </div>
+        <div class="doc-row"><div class="path">SPEC.md</div><div class="desc">Decomposed v4.2 specification</div></div>
+        <div class="doc-row"><div class="path">RELEASE.md</div><div class="desc">v1.0-PERSONAL scope and exclusions</div></div>
+        <div class="doc-row"><div class="path">docs/GATE0_RUNBOOK.md</div><div class="desc">Human custody checklist and zero-cost caveats</div></div>
+        <div class="doc-row"><div class="path">docs/PERSONAL_MODE.md</div><div class="desc">Explicit deviations from the full spec</div></div>
+        <div class="doc-row"><div class="path">docs/INNOVATION.md</div><div class="desc">Prior art, novelty gaps, paradigm intake rule</div></div>
+        <div class="doc-row"><div class="path">docs/CALIBRATION_METHOD.md</div><div class="desc">Synthetic conformal study and its limits</div></div>
+        <div class="doc-row"><div class="path">docs/DEMAND_TEST.md</div><div class="desc">Allowed claims, disallowed claims, success criteria</div></div>
+        <div class="doc-row"><div class="path">docs/APPLICATION_ROADMAP.md</div><div class="desc">Levels from local Qat Lab use to deployment</div></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <div class="footer-row">
-        <div class="mono">Qat-Aegis · v1.0-PERSONAL · reference architecture, not a deployed security control</div>
-        <div class="mono">No FIDO2 · No WORM · No PQC · No SPIFFE · No compliance claims</div>
-      </div>
-      <p class="disclaimer">
-        Status and claims follow <span class="mono">docs/DEMAND_TEST.md</span>.
-        GGA owns the Q1 2027 slot; this project does not consume it.
-        Do not enable public Pages until a LICENSE and public visibility decision are made.
+  <footer class="site">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span>Qat-Aegis</span></div>
+      <div><a href="https://github.com/ykhattam/qat-aegis">Source repository</a></div>
+      <div>&copy; 2026 Qat-Aegis &middot; MIT &middot; independent of Qat Lab</div>
+    </div>
+    <div class="container">
+      <p class="footer-note">
+        Reference architecture, not a deployed security control. No FIDO2, WORM, PQC,
+        SPIFFE or compliance claims. GGA owns the Q1 2027 slot. Claims follow
+        docs/DEMAND_TEST.md.
       </p>
     </div>
   </footer>

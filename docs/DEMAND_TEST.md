@@ -83,6 +83,6 @@ Record answers verbatim. Do not lead with architecture.
 - CASMI closes 2026-12-14 — cap outreach at a few targeted messages this week.
 - Do not publish repo code before adding a `LICENSE`. **Satisfied 2026-12-24:**
   MIT `LICENSE` added, repo published at `ykhattam/qat-aegis` (public) with
-  Pages serving `/site`. This is documentation publication only, not a product
+  Pages serving `/docs`. This is documentation publication only, not a product
   launch or evidence of demand.
 - GGA still owns the Q1 2027 slot; this test must not consume that time.

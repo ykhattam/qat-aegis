@@ -77,6 +77,8 @@ imply one product. Shared aesthetic, separate sites, neutral acknowledgement onl
 
 Record answers verbatim. Do not lead with architecture.
 
+Log verbatim answers and score every conversation in `docs/DEMAND_SCORECARD.md` (single source of truth, currently 0/10).
+
 ## Success criteria (pre-committed)
 
 - 10 conversations, at least 3 unsolicited "we have this problem" confirmations.

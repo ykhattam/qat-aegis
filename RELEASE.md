@@ -53,4 +53,5 @@ These require money, hardware, cloud or measured data and are **not** claimed:
 
 **Personal Lab Mode — complete.** Not production, not CGSA-compliant, not a
 sellable security product. Reopen Gate 0 only with keys, a cloud decision and a
-free calendar slot. No `LICENSE` exists; add one before sharing code.
+free calendar slot. MIT `LICENSE` added 2026-12-24; the repository is public at
+`ykhattam/qat-aegis` with documentation Pages, which is not a product launch.

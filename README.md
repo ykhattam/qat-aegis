@@ -3,15 +3,17 @@
 Release status: **v1.0-PERSONAL** (`RELEASE.md`). Acceptance: `bash scripts/final_check.sh`.
 License: MIT. Project page: `https://ykhattam.github.io/qat-aegis/` (documentation only; no deployment claim).
 
-**Novel project — pre-Gate-0. Created 2026-12-04.** Canonical path:
+**New project — pre-Gate-0. Created 2026-12-04.** Canonical path:
 `research/qat-aegis/` (compat link at `projects_dev/qat-aegis`).
 
-Qat-Aegis is the custodian-gated, out-of-band security substrate for the Qat Lab
-estate: human-held physical root of trust, tamper-evident forensic archive,
-attested telemetry, and randomized deception. It is **not** a guardrail product
-and it does **not** own a policy gate.
+Qat-Aegis is a **local prototype / reference architecture** for custodian-gated
+action control. Its v4.2 design targets human-held physical root of trust, an
+out-of-band tamper-evident archive, attested telemetry and randomized deception,
+but **none of those are deployed** — see `docs/PERSONAL_MODE.md` (Gate 0 FAIL).
+It is a separate project from Qat Lab, not a guardrail product, and does **not**
+own a policy gate.
 
-## Ownership boundary
+## Planned ownership boundary (spec v4.2 — not deployed)
 
 | Component | Owner |
 | --- | --- |
@@ -28,8 +30,9 @@ and it does **not** own a policy gate.
 Qat-Aegis sends a signed action request (action, non-wildcard target, dual-source
 asset criticality, TTL) and receives a signed execution token or a denial. It
 never executes raw model output, never writes policy, and fails closed on an
-unsigned or unverifiable token. Tier-2 destructive actions still require
-FIDO2-authenticated human approval regardless of token.
+unsigned or unverifiable token. The spec requires FIDO2-authenticated human
+approval for Tier-2 destructive actions; Personal Lab Mode has no hardware keys
+and uses an owned platform authenticator or TOTP for simulated approvals.
 
 ## Status and constraints
 
@@ -61,8 +64,9 @@ FIDO2-authenticated human approval regardless of token.
   `tests/CONFORMANCE.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per
   `Q1_2027_TARGET_DECISION.md`.
-- Not a revenue engine; strategic value is hardening the Qat Lab estate and
-  feeding Bermuth's Phase 1 attestation story.
+- Not a revenue engine. Potential future value is local Qat Lab hardening and
+  feeding Bermuth's Phase 1 attestation story; no production integration exists
+  and nothing here is part of Qat Lab's zero-persistence pipeline.
 - `$0.00/mo` is conditional, not absolute: hardware FIDO2 keys are upfront
   spend and the x86 fallback node costs $6–8/mo if invoked.
 

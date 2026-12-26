@@ -27,7 +27,7 @@ from evidence import sign_bundle, verify_bundle  # noqa: E402
 from gate_client import GateClient  # noqa: E402
 from issuer import ApprovalRequired, GateIssuer, PolicyViolation, RateLimiter  # noqa: E402
 from overflow import QuarantineBuffer  # noqa: E402
-from redaction import redact_event  # noqa: E402
+from redaction import redact_event, redact_text  # noqa: E402
 from replay import ReplayCache  # noqa: E402
 
 
@@ -63,14 +63,14 @@ def run(
 
     for index, event in enumerate(events):
         current = clock()
-        source = str(event.get("source", "unknown"))
+        source = redact_text(str(event.get("source", "unknown")))
         cleaned = redact_event(event)
         if not buffer.ingest(source, cleaned).accepted:
             quarantined.append({"index": index, "source": source})
             continue
 
-        action = event.get("action")
-        target = event.get("target")
+        action = cleaned.get("action")
+        target = cleaned.get("target")
         if not isinstance(action, str) or not isinstance(target, str):
             decision_doc = {
                 "index": index,

@@ -72,6 +72,20 @@ class RuntimeLoopTests(unittest.TestCase):
             ]
             self.assertEqual(rows[0]["decision"], "require_approval")
 
+    def test_source_and_target_are_redacted_in_artifacts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            risky = dict(
+                event(1),
+                source="host-alice@example.com",
+                target="sess-123456789",
+            )
+            run([risky], out, now=lambda: NOW)
+            combined = "\n".join(p.read_text() for p in out.iterdir() if p.is_file())
+            self.assertNotIn("alice@example.com", combined)
+            self.assertNotIn("123456789", combined)
+            self.assertIn("[REDACTED:rin]", combined)
+
     def test_every_evidence_bundle_verifies(self):
         with tempfile.TemporaryDirectory() as tmp:
             run([event(1), event(2, "host_isolation")], tmp, now=lambda: NOW)

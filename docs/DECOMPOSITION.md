@@ -2,7 +2,7 @@
 
 ## Decision
 
-Create Qat-Aegis as a **novel project** in `projects_dev/` and re-home its
+Create Qat-Aegis as a **new project** in `projects_dev/` and re-home its
 Zervan-Gate component to **Bermuth Vector** as `platforms/bermuth-vector/gate/`.
 
 ## Rationale

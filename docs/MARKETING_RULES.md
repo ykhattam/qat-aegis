@@ -1,7 +1,7 @@
 # Honest promotion rules — Qat Lab & Qat-Aegis (2026-12-26)
 
 Status: rules only. No campaign, video, ad or outreach was launched here.
-Deep dissection verdict (2026-12-28): `docs/MARKETING_DISSECTION.md` — CONDITIONAL GO for separate discovery; STOP on combined promotion until demand signals.
+Deep dissection verdict (2026-12-28): `docs/MARKETING_DISSECTION.md` — CONDITIONAL GO for separate discovery; STOP on combined promotion until demand signals. Bermuth Vector is a separate third track (PAUSE; private repo, no LICENSE, 0 conversations).
 
 ## 1. Promote separately, not as one product
 

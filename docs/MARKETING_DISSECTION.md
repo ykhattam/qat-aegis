@@ -76,3 +76,24 @@ Kill-switch (Track B): clean stop with zero spend and zero sunk calendar? **PASS
 
 ## If STOP — next slot owner
 > Not applicable: current verdict is CONDITIONAL GO. If Aegis hits STOP at <3 confirmations, Qat Lab Alpha discovery owns the freed attention; GGA still owns Q1 2027.
+
+---
+
+## Appendix — Bermuth Vector (separate third track, 2026-12-28)
+
+**Verdict: PAUSE on external promotion.** Not to be marketed *with* Qat Lab or Qat-Aegis as one offer.
+
+Evidence (`platforms/bermuth-vector/`):
+- `README.md:45-58` — Phase 1 local Rust/Axum guardrail proxy + read-only Zervan-Gate issuer, client retains final halt authority; 44 Rust tests, 19 issuer tests, OPA v1.23.0 11/11, `EMIT_EXTENSIONS=false`.
+- `README.md:60-87` — 2026-12-26 local verification closed OPA runtime activation (`opa run --verification-key`) and strict JSON Schema vs real local SLM output (6/6 valid with GBNF, 0/6 without).
+- `README.md:89-95` — still unverified: production key/KMS/HSM, Rust proxy ↔ Python issuer integration (design only), shared rate/replay state (design only), v2 extension mirror; **no operating MGA, issued policies, or ILS/CAT tranches — Phase 1 is SaaS observability only**.
+- `gh repo view ykhattam/bermuth-vector --json visibility,licenseInfo` → `{"licenseInfo":null,"visibility":"PRIVATE"}`.
+- No demand-test scorecard, no recorded conversations, no public site or brand assets.
+
+**Readiness score: 5/10** (claim honesty 2, visual coherence 0 — no public brand/site, licensing 0 — private + no LICENSE, channel separation 2, demand evidence 0). **Rank: UNKNOWN** (no comparator).
+
+**Allowed:** separate discovery with API-gateway / security-engineering leads on the Phase 1 guardrail proxy; neutral acknowledgement of the Zervan-Gate interop contract with Qat-Aegis; shared visual family only if a public site is ever authorized.
+**Forbidden:** combined "Qat Lab + Aegis + Bermuth security platform" pitch; claiming Bermuth protects Qat Lab in production; MGA / parametric underwriting / ILS-CAT / production SaaS or KMS/HSM claims; publishing code before a LICENSE and visibility decision.
+
+**Single highest-leverage question for Bermuth:** do API-gateway operators want deterministic guardrails and signed proof headers badly enough to run a Phase 1 pilot?
+**Rep:** unchanged — this appendix adds **no** conversations to the one finite 10-conversation rep above; Bermuth stays PAUSE until its own LICENSE/visibility decision and a separate discovery track.

@@ -59,7 +59,7 @@ and uses an owned platform authenticator or TOTP for simulated approvals.
 - **Level 1 Qat Lab adapter implemented (2026-12-24):** reversible flag actions,
   dual-source criticality, VAT/amount risk routing, signed evidence and PII leak
   check on synthetic invoices. See `adapters/README.md`.
-- **95 local tests passing.** Innovation status: reference architecture, not
+- **96 local tests passing.** Innovation status: reference architecture, not
   yet a defensible novel method — see `docs/INNOVATION.md`. Conformance map:
   `tests/CONFORMANCE.md`.
 - Does **not** claim the Q1 2027 slot — GGA remains its owner per

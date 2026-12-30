@@ -48,7 +48,7 @@ evidence bundles. Different jobs, buyers, custody flows and maturity.
 
 | Tier | Claims | Condition |
 | --- | --- | --- |
-| **Say now** | Qat Lab Alpha with known limits; Aegis as a local dev prototype with signed single-use tokens, redaction, quarantine, CI checks and verifiable evidence; 95 tests, 16/16 self-attack, 11/11 OPA tests, 9/9 rehearsal; MIT source | Local/synthetic evidence already in repo |
+| **Say now** | Qat Lab Alpha with known limits; Aegis as a local dev prototype with signed single-use tokens, redaction, quarantine, CI checks and verifiable evidence; 96 tests, 16/16 self-attack, 11/11 OPA tests, 9/9 rehearsal; MIT source | Local/synthetic evidence already in repo |
 | **Do not say yet** | Demand, product-market fit, production readiness, <1% FP / >95% recall, comparative advantage | Requires 10 conversations / real corpus / baseline eval / Gate 0 evidence |
 | **Never say** | FIDO2 custody, WORM immutability, PQC channel, SPIFFE identity, zero IAM trust, CGSA/DPE/Soter-PQC compliance, SOC 2 / GDPR / Law-151 security compliance for Aegis, zero data retention for cloud models, "first", "novel", "patentable", "benchmark-beating" | No evidence exists; explicitly disallowed in `DEMAND_TEST.md` and `INNOVATION.md` |
 

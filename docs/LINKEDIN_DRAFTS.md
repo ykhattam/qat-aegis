@@ -54,7 +54,7 @@ compliance/security claims beyond documented Alpha scope, no paid ads.
 >
 > To be clear about what it is **not**: a dev prototype only — no hardware FIDO2
 > custody, no deployed control, no WORM/PQC/SPIFFE, no compliance claims, no
-> production autonomy. 95 local tests pass and 16/16 synthetic self-attack probes
+> production autonomy. 96 local tests pass and 16/16 synthetic self-attack probes
 > held, all on synthetic data.
 >
 > If you build agent tooling, I'd value 15 minutes on: which actions do you let

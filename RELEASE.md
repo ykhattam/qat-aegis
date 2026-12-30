@@ -33,7 +33,7 @@ change the v1.0-PERSONAL status or any claim above.
 
 Added `adapters/qat_lab.py`, `scripts/qat_lab_activate.py`, synthetic fixtures
 and 8 tests, plus an `ApprovalRequired` routing fix in `runtime/loop.py`.
-Total local tests: 95. Uses synthetic identifiers only; no client invoice data,
+Total local tests: 96. Uses synthetic identifiers only; no client invoice data,
 no changes to Qat Lab, no deployment. Does not change v1.0-PERSONAL status or
 any Gate 0 deviation.
 

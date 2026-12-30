@@ -82,7 +82,7 @@ def build() -> Image.Image:
     text(
         draw,
         (78, 550),
-        "v1.0-personal · ed25519 · opa v1.23.0 · 95 tests · MIT",
+        "v1.0-personal · ed25519 · opa v1.23.0 · 96 tests · MIT",
         font(MONO, 14),
         DIM,
     )

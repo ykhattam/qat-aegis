@@ -12,6 +12,11 @@ Qat-Aegis into one "complete security platform" claim.**
 | --- | --- |
 | Shared "dark void brutalism" visual identity, separate sites (`www.qatlab.xyz`, `ykhattam.github.io/qat-aegis/`) | Merging into one site or one funnel |
 | Neutral footer / verbal acknowledgement: "separate project, shared design language" | "Qat Lab + Qat-Aegis security suite" or joint pilot offer |
+
+**Owner decision (2026-12-30): keep each project alone.** One project per post,
+one CTA, one link — no combined "all my business" or three-project status/trailer
+post. LinkedIn Post 3 / `linkedin-trailer.png` are withdrawn drafts; Post 1 (Qat
+Lab Alpha) is the only recommended first post.
 | Optional adapter described as a synthetic, consent-gated local experiment | Presenting the adapter as a Qat Lab feature |
 | Qat Lab access form with its own privacy policy and Resend egress | Routing Qat Lab leads through Aegis or vice versa |
 

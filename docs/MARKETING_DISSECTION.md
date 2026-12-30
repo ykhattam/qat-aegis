@@ -3,6 +3,7 @@
 Date: 2026-12-28 · Track: B (product) · Owner slot: **GGA owns Q1 2027** (Qat-Aegis does not consume it)
 Protocol: `docs/research/DEEP_DISSECTION_PROTOCOL.md` · Question bank: `docs/research/ADVANTAGE_QUESTIONS.md`
 Scope: marketing readiness and promotion strategy for Qat Lab, Qat-Aegis and their boundary. Bermuth Vector is a separate project/owner and is not marketed here. Paths beginning `platforms/` are relative to `projects_dev/`.
+Owner decision (2026-12-30): **keep each project alone** — strict one-project-per-post separation; the combined status/trailer draft (Post 3, `linkedin-trailer.png`) is withdrawn.
 
 ## Verdict
 

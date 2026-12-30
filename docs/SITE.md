@@ -23,7 +23,12 @@ Verify every claim against `docs/DEMAND_TEST.md` and `RELEASE.md`. Never add
 FIDO2, WORM, PQC, SPIFFE, compliance, novelty or benchmark claims without
 signed evidence.
 
-## Design freeze (2026-12-24)
+## Design freeze (2026-12-24; **reopened 2026-12-30** by owner)
+
+One bounded design pass on Qat-Aegis only: one read-only proposal with exact
+`file:line` targets, reviewed once against the claim checklist. No Qat Lab or
+Bermuth changes, no new paradigms, no external fonts/JS/CDN, no iterative
+polish loop. Demand-test rep (10 conversations) remains 0/10 and unchanged.
 
 - **Aesthetics:** Qat-Aegis now shares Qat Lab's "dark void brutalism" system.
   Both sites are visually coherent. Further redesign is deferred until demand
